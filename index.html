@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Microsoft Azure — Product Overview</title>
+  <meta name="description" content="Simple modern UI demo for Microsoft Azure — services, pricing, and quick actions." />
+  <style>
+    :root{
+      --bg:#0b1221;
+      --card:#0f1724;
+      --muted:#9aa6bf;
+      --accent:#0078d4; /* Azure blue */
+      --glass: rgba(255,255,255,0.04);
+      --radius:12px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:linear-gradient(180deg,#071025 0%, #071428 60%);color:#e6eef8;min-height:100vh}
+    .container{max-width:1100px;margin:40px auto;padding:20px}
+
+    header{display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#00a4ff);display:grid;place-items:center;font-weight:700;color:white}
+    nav a{color:var(--muted);text-decoration:none;margin:0 10px;font-weight:600}
+    nav a.cta{background:var(--accent);padding:8px 12px;border-radius:999px;color:white}
+
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:32px;align-items:center;margin-top:34px}
+    .hero .eyebrow{color:var(--accent);font-weight:700}
+    h1{font-size:clamp(28px,4vw,44px);margin:10px 0 12px;line-height:1.05}
+    p.lead{color:var(--muted);margin:0 0 18px}
+
+    .cta-row{display:flex;gap:12px;align-items:center}
+    .btn{background:var(--accent);border:none;padding:12px 16px;border-radius:10px;color:white;font-weight:700;cursor:pointer}
+    .btn.ghost{background:transparent;border:1px solid rgba(255,255,255,0.06)}
+
+    .card{background:var(--card);padding:18px;border-radius:var(--radius);box-shadow:0 6px 24px rgba(2,8,23,0.6);}
+
+    .quick-stats{display:flex;gap:12px;margin-top:16px}
+    .stat{flex:1;padding:12px;border-radius:10px;background:var(--glass);text-align:center}
+    .stat b{display:block;font-size:18px}
+
+    /* Features grid */
+    .features{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:28px}
+    .feature{background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);padding:16px;border-radius:12px}
+    .feature h4{margin:8px 0 6px}
+    .feature p{color:var(--muted);font-size:14px;margin:0}
+
+    /* Pricing */
+    .pricing{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:28px}
+    .price{background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);padding:18px;border-radius:12px}
+    .price h3{margin:0 0 10px}
+    .price .amount{font-size:22px;font-weight:800}
+    .price ul{color:var(--muted);padding-left:18px}
+
+    footer{margin-top:36px;padding:18px 0;color:var(--muted);text-align:center}
+
+    /* responsive */
+    @media (max-width:900px){
+      .hero{grid-template-columns:1fr;}
+      .features{grid-template-columns:repeat(2,1fr)}
+      .pricing{grid-template-columns:1fr}
+      .container{margin:24px;padding:16px}
+    }
+    @media (max-width:480px){
+      nav a{display:none}
+      .logo{width:40px;height:40px}
+    }
+
+    /* micro animations */
+    .fade-in{animation:fade .6s ease both}
+    @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">AZ</div>
+        <div>
+          <div style="font-weight:700">Microsoft Azure</div>
+          <small style="color:var(--muted)">Cloud platform — compute, storage, AI</small>
+        </div>
+      </div>
+      <nav>
+        <a href="#services">Services</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#docs">Docs</a>
+        <a class="cta" href="#getstarted">Get started</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="fade-in">
+        <div class="eyebrow">Trusted by enterprises</div>
+        <h1>Build, deploy, and scale intelligent apps — on the cloud built for business</h1>
+        <p class="lead">Azure offers a broad set of services including virtual machines, managed databases, Kubernetes, and AI services so you can move faster and scale smarter.</p>
+        <div class="cta-row">
+          <button class="btn">Get started — Free</button>
+          <button class="btn ghost">Explore products</button>
+        </div>
+
+        <div class="quick-stats">
+          <div class="stat">
+            <small class="muted">Regions</small>
+            <b>60+</b>
+          </div>
+          <div class="stat">
+            <small class="muted">99.95% uptime</small>
+            <b>Enterprise SLA</b>
+          </div>
+          <div class="stat">
+            <small class="muted">Global customers</small>
+            <b>Millions</b>
+          </div>
+        </div>
+      </div>
+
+      <aside class="card fade-in" aria-hidden="false">
+        <h3 style="margin:0 0 10px">Quick start</h3>
+        <p style="color:var(--muted);margin:0 0 12px">Launch a Linux VM with a few clicks or try AI services with pre-built models.</p>
+        <div style="display:flex;gap:10px;margin-top:12px">
+          <button class="btn" style="flex:1">Create VM</button>
+          <button class="btn ghost" style="flex:1">Deploy AI</button>
+        </div>
+        <hr style="border:none;border-top:1px solid rgba(255,255,255,0.04);margin:14px 0">
+        <div style="font-size:13px;color:var(--muted)">
+          <div style="display:flex;justify-content:space-between"><span>Billing</span><strong>$0.00</strong></div>
+          <div style="display:flex;justify-content:space-between;margin-top:6px"><span>Subscriptions</span><strong>1</strong></div>
+        </div>
+      </aside>
+    </section>
+
+    <section id="services">
+      <h2 style="margin-top:28px">Core services</h2>
+      <div class="features">
+        <div class="feature card">
+          <div style="display:flex;align-items:center;gap:10px"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" style="color:var(--accent)"><path d="M3 12h18" stroke-width="1.5" stroke-linecap="round"/></svg><h4 style="margin:0">Virtual Machines</h4></div>
+          <p>Flexible compute with choice of OS, size, and scale sets.</p>
+        </div>
+
+        <div class="feature card">
+          <div style="display:flex;align-items:center;gap:10px"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" style="color:#5ce1ff"><path d="M12 3v18" stroke-width="1.5" stroke-linecap="round"/></svg><h4 style="margin:0">Managed Databases</h4></div>
+          <p>High-availability, automated backups, and easy scaling for SQL and NoSQL stores.</p>
+        </div>
+
+        <div class="feature card">
+          <div style="display:flex;align-items:center;gap:10px"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" style="color:#a28cff"><path d="M4 7h16M4 12h16M4 17h16" stroke-width="1.5" stroke-linecap="round"/></svg><h4 style="margin:0">Kubernetes</h4></div>
+          <p>Azure Kubernetes Service (AKS) for container orchestration and CI/CD integration.</p>
+        </div>
+
+        <div class="feature card">
+          <div style="display:flex;align-items:center;gap:10px"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" style="color:#ffd36a"><path d="M12 2l3 7h7l-5.5 4.2L20 21l-8-5-8 5 1.5-7.8L2 9h7l3-7z" stroke-width="1.2"/></svg><h4 style="margin:0">AI & ML</h4></div>
+          <p>Prebuilt models, cognitive services, and responsible AI tooling.</p>
+        </div>
+
+        <div class="feature card">
+          <div style="display:flex;align-items:center;gap:10px"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" style="color:#66ffd6"><path d="M12 3C7 3 3 7 3 12s4 9 9 9 9-4 9-9-4-9-9-9z" stroke-width="1.2"/></svg><h4 style="margin:0">Security</h4></div>
+          <p>Identity & access management, threat protection, and compliance tools.</p>
+        </div>
+
+        <div class="feature card">
+          <div style="display:flex;align-items:center;gap:10px"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" style="color:#7adcff"><path d="M3 6h18v12H3z" stroke-width="1.2"/></svg><h4 style="margin:0">Storage</h4></div>
+          <p>Blob, file, and archival storage with lifecycle policies and encryption at rest.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing">
+      <h2 style="margin-top:28px">Pricing snapshots</h2>
+      <div class="pricing">
+        <div class="price card">
+          <h3>Compute</h3>
+          <div class="amount">$0.012 / vCPU-hr</div>
+          <ul>
+            <li>Flexible sizes</li>
+            <li>Autoscaling</li>
+            <li>Spot & reserved instances</li>
+          </ul>
+          <div style="margin-top:12px"><button class="btn">Estimate cost</button></div>
+        </div>
+
+        <div class="price card">
+          <h3>Storage</h3>
+          <div class="amount">$0.018 / GB-mo</div>
+          <ul>
+            <li>Hot / Cool / Archive</li>
+            <li>Geo-redundant options</li>
+            <li>Lifecycle policies</li>
+          </ul>
+          <div style="margin-top:12px"><button class="btn">Estimate cost</button></div>
+        </div>
+
+        <div class="price card">
+          <h3>AI</h3>
+          <div class="amount">$0.10 / 1k requests</div>
+          <ul>
+            <li>Prebuilt cognitive APIs</li>
+            <li>Custom model hosting</li>
+            <li>Managed GPUs</li>
+          </ul>
+          <div style="margin-top:12px"><button class="btn">Estimate cost</button></div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div style="max-width:900px;margin:0 auto;color:var(--muted)">
+        <p>Made for demo — not an official Microsoft page. Links: <a href="#" style="color:var(--muted)">Documentation</a> • <a href="#" style="color:var(--muted)">Support</a></p>
+        <small>© Microsoft Azure (demo) • Built with ❤️</small>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // small enhancement: keyboard shortcut to focus quick action
+    document.addEventListener('keydown', (e) => {
+      if((e.ctrlKey || e.metaKey) && e.key === 'k'){
+        e.preventDefault();
+        const btn = document.querySelector('.btn');
+        if(btn) btn.focus();
+      }
+    });
+  </script>
+</body>
+</html>
